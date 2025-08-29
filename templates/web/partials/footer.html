@@ -1,0 +1,186 @@
+{% load static %}
+
+<footer id="footer" class="footer background-gray md-pb-70">
+    <div class="footer-wrap">
+        <div class="footer-body">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-3 col-md-6 col-12">
+                        <div class="footer-infor">
+                            <div class="footer-logo">
+                                <a href="{% url 'web:index' %}">
+                                    <img src="{% static 'web/images/logo/logo.svg' %}" alt="">
+                                </a>
+                            </div>
+                            <ul>
+                                <li>
+                                    <p>Address: Balad Perfumes <br> Near mims hospital khaleej mall calicut, Kozhikode, India, Kerala</p>
+                                </li>
+                                <li>
+                                    <p>Email: <a href="mailto:hello@baladperfume.com">hello@baladperfume.com</a></p>
+                                </li>
+                                <li>
+                                    <p>Phone: <a href="tel:+919447425555">+91 94474 25555</a></p>
+                                </li>
+                            </ul>
+                            {% comment %} <a href="#" class="tf-btn btn-line">Get direction<i class="icon icon-arrow1-top-left"></i></a> {% endcomment %}
+                            <ul class="tf-social-icon d-flex gap-10">
+                                <li><a href="https://www.facebook.com/baladperfume/" target="_blank" class="box-icon w_34 round social-facebook social-line"><i class="icon fs-14 icon-fb"></i></a></li>
+                                <li><a href="https://www.instagram.com/baladperfume/" target="_blank" class="box-icon w_34 round social-instagram social-line"><i class="icon fs-14 icon-instagram"></i></a></li>
+                                <li><a href="https://www.youtube.com/@baladperfume" target="_blank" class="box-icon w_34 round social-pinterest social-line"><i class="icon fs-14 icon-youtube"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-md-6 col-3 footer-col-block">
+                        <div class="footer-heading footer-heading-desktop">
+                            <h6>Category</h6>
+                        </div>
+                        <div class="footer-heading footer-heading-moblie">
+                            <h6>Category</h6>
+                        </div>
+                        <ul class="footer-menu-list tf-collapse-content">
+                            {% for cat in all_categories  %}
+                            
+                            <li>
+                                <a href="{{cat.get_absolute_url}}" class="footer-menu_item">{{cat.name}}</a>
+                            </li>
+                            {% endfor %}
+                           
+                           
+                        </ul>
+                    </div>
+                    <div class="col-xl-2 col-md-6 col-3 footer-col-block">
+                        <div class="footer-heading footer-heading-desktop">
+                            <h6>Men</h6>
+                        </div>
+                        <div class="footer-heading footer-heading-moblie">
+                            <h6>Men</h6>
+                        </div>
+                        <ul class="footer-menu-list tf-collapse-content">
+                            {% for cat in display_men_sub_category %}
+                            
+                            <li>
+                                <a href="{{cat.get_absolute_url}}" class="footer-menu_item">{{cat.name}}</a>
+                            </li>
+                            {% endfor %}
+                           
+                           
+                        </ul>
+                    </div>
+                    <div class="col-xl-2 col-md-6 col-3 footer-col-block">
+                        <div class="footer-heading footer-heading-desktop">
+                            <h6>Women</h6>
+                        </div>
+                        <div class="footer-heading footer-heading-moblie">
+                            <h6>Women</h6>
+                        </div>
+                        <ul class="footer-menu-list tf-collapse-content">
+                            {% for cat in display_women_sub_category %}
+                            
+                            <li>
+                                <a href="{{cat.get_absolute_url}}" class="footer-menu_item">{{cat.name}}</a>
+                            </li>
+                            {% endfor %}
+                           
+                           
+                        </ul>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 col-3 footer-col-block">
+                        <div class="footer-heading footer-heading-desktop">
+                            <h6>About us</h6>
+                        </div>
+                        <div class="footer-heading footer-heading-moblie">
+                            <h6>About us</h6>
+                        </div>
+                        <ul class="footer-menu-list tf-collapse-content">
+                            <li>
+                                <a href="{% url 'web:about' %}" class="footer-menu_item">Our Story</a>
+                            </li>
+                            <li> 
+                                <a href="{% url 'web:shop' %}" class="footer-menu_item">Visit Our Store</a>
+                            </li>
+                            <li> 
+                                <a href="{% url 'web:contact' %}" class="footer-menu_item">Contact Us</a>
+                            </li>
+                            <li> 
+                                <a href="{% url 'web:privacy_policy' %}" class="footer-menu_item">Privacy Policy</a>
+                            </li>
+                          
+                        </ul>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="footer-bottom-wrap d-flex gap-20 flex-wrap justify-content-center align-items-center">
+                            <div class="footer-menu_item">© 2025 <a href="https://gedexo.com">Gedexo Technologies</a> All Rights Reserved</div>
+                          
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+</div>
+
+<!-- gotop -->
+<div class="progress-wrap">
+<svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+<path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" style="transition: stroke-dashoffset 10ms linear 0s; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 286.138;"></path>
+</svg>
+</div>
+<!-- /gotop -->
+
+<!-- toolbar-bottom -->
+<div class="tf-toolbar-bottom type-1150">
+<div class="toolbar-item">
+    <a href="{% url 'web:shop' %}">
+        <div class="toolbar-icon">
+            <i class="icon-shop"></i>
+        </div>
+        <div class="toolbar-label">Shop</div>
+    </a>
+</div>
+
+
+<div class="toolbar-item">
+    <a href="#canvasSearch" data-bs-toggle="offcanvas" aria-controls="offcanvasLeft">
+        <div class="toolbar-icon">
+            <i class="icon-search"></i>
+        </div>
+        <div class="toolbar-label">Search</div>
+    </a>
+</div>
+
+<div class="toolbar-item">
+    <a href="{% url 'web:my-account' %}">
+        <div class="toolbar-icon">
+            <i class="icon-user"></i>
+        </div>
+        <div class="toolbar-label">Account</div>
+    </a>
+</div>
+
+
+<div class="toolbar-item">
+    <a href="#shoppingCart" data-bs-toggle="modal">
+        <div class="toolbar-icon">
+            <i class="icon-bag"></i>
+            <div class="toolbar-count">{{ cart_count|default:'0' }}</div>
+        </div>
+        <div class="toolbar-label">Bag</div>
+    </a>
+</div>
+</div>
+<!-- /toolbar-bottom -->
+
+
+

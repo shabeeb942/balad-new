@@ -1,0 +1,411 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content  %}
+<style>
+    @media (min-width:769px) {
+        .mobile-product-summary{
+            display:none;
+        }
+    }
+    /* Apply only for screens <= 768px */
+    @media (max-width: 768px) {
+
+        /* Hide desktop elements */
+        .tf-breadcrumb
+        {
+            display: none;
+        }
+    
+        /* Product image full width */
+        .tf-product-media-main {
+            width: 100%;
+            position: relative;
+        }
+    
+        .tf-product-media-main img {
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+        }
+    
+        /* Heart & Share icons */
+        .mobile-action-icons {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 99;
+        }
+    
+        .mobile-action-icons i {
+            background: #fff;
+            border-radius: 50%;
+            padding: 8px;
+            font-size: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+    
+        /* Variant color section */
+        .variant-picker-values .btn-group {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+    
+        .variant-picker-values .btn-size {
+            min-width: 48px;
+            text-align: center;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            padding: 8px;
+            background: #fff;
+        }
+    
+        /* Product info */
+        .tf-product-info-wrap {
+            padding: 12px;
+            background: #fff;
+        }
+    
+        .tf-product-info-title h5 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+    
+        /* Rating and review */
+        .rating-review {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+    
+        .rating-stars {
+            color: #4CAF50;
+            font-size: 16px;
+        }
+    
+        /* Price section */
+        .tf-product-info-price {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+    
+        #price-on-sale {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111;
+        }
+    
+        #compare-at-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 14px;
+        }
+    
+        .discount-tag {
+            background: #e6f5e6;
+            color: #28a745;
+            font-size: 14px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    
+        /* Sticky bottom buttons */
+        .tf-product-info-buy-button {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            justify-content: space-between;
+            background: #fff;
+            padding: 16px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+    
+        .tf-product-info-buy-button a {
+            flex: 1;
+            text-align: center;
+            font-size: 16px;
+            padding: 14px 0;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+    
+        .tf-product-info-buy-button a:first-child {
+            background: black;
+            color: #000;
+            margin-right: 8px;
+        }
+    
+        .tf-product-info-buy-button a:last-child {
+            background: black;
+            color: #ffff;
+        }
+    }
+    @media (max-width: 768px) {
+        /* Hide desktop breadcrumb */
+        .tf-breadcrumb {
+            display: none;
+        }
+    
+        /* Image full width */
+        .tf-product-media-main {
+            width: 100%;
+            position: relative;
+        }
+    
+        .tf-product-media-main img {
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+        }
+    
+        /* Mobile summary under image */
+        .mobile-product-summary {
+            padding: 12px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+    
+        .mobile-product-summary .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+    
+        .mobile-product-summary .rating-review {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 8px;
+        }
+    
+        .mobile-product-summary .rating-stars {
+            color: #4CAF50;
+            font-size: 16px;
+        }
+    
+        .mobile-product-summary .price-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    
+        .mobile-product-summary .sale-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111;
+        }
+    
+        .mobile-product-summary .regular-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 14px;
+        }
+    
+        .mobile-product-summary .discount-tag {
+            background: #e6f5e6;
+            color: #28a745;
+            font-size: 14px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    
+        /* Hide original desktop title & price in mobile */
+        .tf-product-info-title,
+        .tf-product-info-price {
+            display: none;
+        }
+    }
+</style>
+
+<meta name="product-id" content="{{ product.id }}">
+        <!-- breadcrumb -->
+        <div class="tf-breadcrumb">
+            <div class="container">
+                <div class="tf-breadcrumb-wrap d-flex justify-content-between flex-wrap align-items-center">
+                    <div class="tf-breadcrumb-list">
+                        <a href="{% url 'web:index' %}" class="text">Home</a>
+                        <i class="icon icon-arrow-right"></i>
+                        <a href="#" class="text">{{product.name}}</a>
+                      
+                    </div>
+                    <div class="tf-breadcrumb-prev-next">
+                        <a href="#" class="tf-breadcrumb-prev hover-tooltip center">
+                            <i class="icon icon-arrow-left"></i>
+                          
+                        </a>
+                        <a href="#" class="tf-breadcrumb-back hover-tooltip center">
+                            <i class="icon icon-shop"></i>
+                        
+                        </a>
+                        <a href="#" class="tf-breadcrumb-next hover-tooltip center">
+                            <i class="icon icon-arrow-right"></i>
+                         
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /breadcrumb -->
+        <!-- default -->
+        <section class="flat-spacing-4 pt_0">
+            <div class="tf-main-product section-image-zoom">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="tf-product-media-wrap sticky-top">
+                                <div class="thumbs-slider">
+                                    <!-- Thumbnails Slider -->
+                                    <div dir="ltr" class="swiper tf-product-media-thumbs other-image-zoom" data-direction="vertical">
+                                        <div class="swiper-wrapper stagger-wrap">
+                                            {% for image in product.get_images %}
+                                                <div class="swiper-slide stagger-item" data-color="beige">
+                                                    <div class="item">
+                                                        <img class="lazyload" data-src="{{ image.image.url }}" src="{{ image.image.url }}" alt="img-product">
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                        <!-- Pagination for Thumbnails (if needed) -->
+                                        <div class="swiper-pagination thumbs-pagination"></div>
+                                    </div>
+                        
+                                    <!-- Main Gallery Slider -->
+                                    <div dir="ltr" class="swiper tf-product-media-main" id="gallery-swiper-started">
+                                        <div class="swiper-wrapper">
+                                            {% for image in product.get_images %}
+                                                <div class="swiper-slide" data-color="beige">
+                                                    <a href="{{ image.image.url }}" target="_blank" class="item" data-pswp-width="770" data-pswp-height="1075">
+                                                        <img class="tf-image-zoom lazyload" data-zoom="{{ image.image.url }}" data-src="{{ image.image.url }}" src="{{ image.image.url }}" alt="">
+                                                    </a>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                        <!-- Navigation Buttons -->
+                                      
+                                    </div>
+                                </div>
+
+                                <div class="mobile-product-summary">
+                                    <h5 class="product-title">{{ product.name }}</h5>
+                                    <div class="rating-review">
+                                        <span class="rating-stars">★★★★☆</span>
+                                        {% comment %} <span>4.1 • Very Good • 449 ratings</span> {% endcomment %}
+                                    </div>
+                                    <div class="price-section">
+                                        <span class="sale-price">₹{{ product.get_sale_price }}</span>
+                                        <span class="regular-price">₹{{ product.get_regular_price }}</span>
+                                        <span class="discount-tag">OFF</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-md-6 ">
+                            <div class="tf-product-info-wrap position-relative">
+                                <div class="tf-zoom-main"></div>
+                                <div class="tf-product-info-list other-image-zoom">
+                                    <div class="tf-product-info-title">
+                                        <h5>{{product.name}}</h5>
+                                    </div>               
+
+                                   
+                                    <div class="tf-product-info-price">
+                                        <div class="price-on-sale"  id="price-on-sale">{{product.get_sale_price}}</div>
+                                        <div class="compare-at-price" id="compare-at-price">{{product.get_regular_price}}</div>
+                                        
+                                    </div>
+                                    <div class="tf-product-description">
+                                        <p>{{product.details|safe}}</p>
+                                    </div>
+                                 
+                                    <div class="tf-product-info-variant-picker">
+                                                                    
+                                        <div class="variant-picker-item">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="variant-picker-label">
+                                                    Size: <span class="fw-6 variant-picker-label-value size-label"
+                                                        id="current-size-{{ product.id }}"></span>
+                                                </div>
+            
+                                            </div>
+                                            <div class="variant-picker-values">
+                                                <input type="hidden" id="selected-size-product-id" name="product_id" value="">
+                                                <div class="btn-group product-size m-0">
+                                                    {% for item in product.get_sizes %}
+                                                    <input type="radio" class="btn-check size-selector"
+                                                        name="product_size-{{ product.id }}" value="{{ item.id }}"
+                                                        id="btnradio{{ product.id }}{{ forloop.counter }}"
+                                                        data-sale-price="{{ item.sale_price }}"
+                                                        data-regular-price="{{ item.regular_price }}"
+                                                        data-product-id="{{ product.id }}" {% if forloop.first %}checked{% endif %}>
+                                                    <label class="btn btn-size" for="btnradio{{ product.id }}{{ forloop.counter }}">
+                                                        {{ item.weight }} {{ item.unit }}
+                                                    </label>
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                        </div>    
+
+                                    </div>
+                                    <div class="tf-product-info-quantity ">
+                                        <div class="quantity-title fw-6">Quantity</div>
+                                        <div class="wg-quantity">
+                                            <span class="btn-quantity minus-btn">-</span>
+                                            <input type="text" name="quantity" class="quantity__input" value="1">
+                                            <span class="btn-quantity plus-btn">+</span>
+                                        </div>
+                                    </div>
+                                   
+                                   
+                                    <div class="tf-product-info-buy-button">
+                                        <form class="">
+                                            <a href="javascript:void(0);"
+                                                class="tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn btn-add-to-cart cart-add-btn"
+                                                data-product="{{ product.id }}"><span>Add to cart &nbsp;</span></a>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+        </section>
+      
+        <!-- product -->
+       
+     
+       
+
+    </div>
+   
+
+{% block js %}
+<script src="{% static 'web/js/product_detail.js' %}"></script>
+
+<div id="cart-modal" style="">
+    {% include "web/includes/cart_modal.html" %}
+</div>
+<script src="{% static 'web/js/shop-filter.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.1.0/dist/sweetalert2.all.min.js"></script>
+{% include "web/includes/search.html" %}
+{% endblock %}
+
+ {% endblock %}
